@@ -1,13 +1,13 @@
-# servidor/main.py --- Microservicio de IA (servidor) ---
+# cliente/cliente.py --- consume la API (cliente) ---
 import requests
-BASE = "http://localhost:8000" # al desplegar, cambia por la URL publica
+BASE = "https://ia-nube-u2-miranda.onrender.com" # URL publica en Render (antes: http://localhost:8000)
 
-salud = requests.get(f"{BASE}/health", timeout=10) # 1) esta vivo?
+salud = requests.get(f"{BASE}/health", timeout=60) # 1) esta vivo?
 print("Salud:", salud.status_code, salud.json())
 
-flor = {"largo_sepalo": 6.7, "ancho_sepalo": 3.1, # 2) datos (contrato)
-        "largo_petalo": 4.7, "ancho_petalo": 1.5}
-resp = requests.post(f"{BASE}/predict", json=flor, timeout=10) # 3) predice
+flor = {"largo_sepalo": 6.3, "ancho_sepalo": 3.3,
+        "largo_petalo": 6.0, "ancho_petalo": 2.5}
+resp = requests.post(f"{BASE}/predict", json=flor, timeout=60) # 3) predice
 
 if resp.status_code == 200: # 4) interpreta
     d = resp.json()
